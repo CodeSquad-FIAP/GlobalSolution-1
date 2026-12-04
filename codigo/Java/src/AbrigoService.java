@@ -4,7 +4,11 @@ import java.util.Scanner;
 
 public class AbrigoService {
     private List<Abrigo> abrigos = new ArrayList<>();
-    private Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner;
+
+    public AbrigoService(Scanner scanner) {
+        this.scanner = scanner;
+    }
 
     public void cadastrar() {
         System.out.print("ID: ");

@@ -4,7 +4,11 @@ import java.util.Scanner;
 
 public class RotaService {
     private List<Rota> rotas = new ArrayList<>();
-    private Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner;
+
+    public RotaService(Scanner scanner) {
+        this.scanner = scanner;
+    }
 
     public void cadastrar() {
         System.out.print("ID: ");

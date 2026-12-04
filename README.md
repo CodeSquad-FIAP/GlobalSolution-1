@@ -70,15 +70,21 @@ Pré-requisitos: JDK 17+ (qualquer JDK 8+ compila; JDK 17 é o padrão documenta
 
 ```bash
 cd codigo/Java/src
-javac *.java
-java Menu
+javac -encoding UTF-8 *.java
+java -Dstdout.encoding=UTF-8 Menu
 ```
+
+> **Acentos:** o `Menu` força a saída do console para UTF-8 (`System.setOut(...)` com `StandardCharsets.UTF_8`) e o `Scanner` é criado com UTF-8, então os acentos imprimem certo mesmo em terminais com charset padrão diferente. A flag `-Dstdout.encoding=UTF-8` é uma garantia extra; o `-encoding UTF-8` do `javac` garante que os fontes sejam lidos como UTF-8.
+>
+> **Entrada:** há um único `Scanner` criado no `Menu` e injetado nos Services (`CidadaoService`, `AbrigoService`, `RotaService`). Antes, cada Service criava o seu próprio `Scanner(System.in)`, o que quebrava a leitura com stdin redirecionado (`echo "0" | java Menu` estourava `NoSuchElementException`).
 
 Roteiro de teste no menu principal — `1` Cidadãos, `2` Abrigos, `3` Rotas, `0` Sair. Em cada submenu há cadastrar, listar, buscar por ID, atualizar, remover e voltar. Por exemplo: digite `1` para entrar em Cidadãos, `1` para cadastrar um cidadão, `2` para listar os cadastrados, `0` para voltar ao menu principal e `0` para sair.
 
 ### Protótipo web
 
 As pastas `codigo/Web/` e `docs/` são cópias idênticas do mesmo protótipo (5 páginas: `index.html`, `dashboard.html`, `simulacao.html`, `relatorio.html` e `config.html`). Basta abrir `docs/index.html` no navegador — são arquivos estáticos, sem servidor e sem build; os dados são simulados via JavaScript em `docs/js/`.
+
+> **GitHub Pages — decisão pendente da equipe:** o Pages **não** foi ativado. Ativá-lo com source na pasta `docs/` (branch `main`) publicaria o protótipo online, sem instalar nada, e resolveria o problema dos tiles do OpenStreetMap, que voltam 403 ("Access blocked") quando a página é aberta por `file://`. Nenhuma ação foi tomada aqui — a decisão é da equipe.
 
 ### Banco de dados (opcional)
 
