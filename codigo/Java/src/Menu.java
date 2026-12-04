@@ -1,11 +1,19 @@
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class Menu {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        CidadaoService cidadaoService = new CidadaoService();
-        AbrigoService abrigoService = new AbrigoService();
-        RotaService rotaService = new RotaService();
+        // Força UTF-8 na saída do console para os acentos imprimirem certo
+        // mesmo em terminais com charset padrão diferente (ex.: Windows-1252).
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
+        // Um único Scanner compartilhado por todo o programa (injetado nos
+        // Services): vários Scanners sobre o mesmo System.in competem pelo
+        // buffer e quebram a leitura com stdin redirecionado.
+        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
+        CidadaoService cidadaoService = new CidadaoService(scanner);
+        AbrigoService abrigoService = new AbrigoService(scanner);
+        RotaService rotaService = new RotaService(scanner);
 
         int opcaoPrincipal;
         do {
