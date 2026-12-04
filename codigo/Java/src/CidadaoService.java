@@ -4,7 +4,11 @@ import java.util.Scanner;
 
 public class CidadaoService {
     private List<Cidadao> cidadaos = new ArrayList<>();
-    private Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner;
+
+    public CidadaoService(Scanner scanner) {
+        this.scanner = scanner;
+    }
 
     public void cadastrar() {
         System.out.print("ID: ");
